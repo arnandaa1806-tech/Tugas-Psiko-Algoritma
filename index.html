@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psikologi Algoritma Romansa - Khusus Gio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #0a0a0a;
+            --velvet: #1a0505;
+            --white: #f8f8f8;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at center, #1e1e1e 0%, #050505 100%);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        .page { display: none; animation: fadeIn 0.8s ease; }
+        .page.active { display: block; }
+
+        h1 { font-family: 'Cinzel', serif; color: var(--gold); letter-spacing: 2px; font-size: 1.5rem; margin-bottom: 20px; }
+        p.question { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic; margin-bottom: 30px; line-height: 1.6; }
+
+        .btn-group { display: flex; flex-direction: column; gap: 15px; }
+        button {
+            padding: 12px 20px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        button:hover { background: var(--gold); color: var(--dark); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+
+        #noBtn { position: absolute; transition: 0.2s ease; z-index: 999; }
+
+        input, select {
+            width: 100%; padding: 10px; margin-bottom: 15px;
+            background: rgba(255,255,255,0.1); border: 1px solid var(--gold);
+            border-radius: 5px; color: white;
+        }
+
+        .card {
+            background: rgba(212, 175, 55, 0.1); padding: 20px;
+            border-radius: 10px; border: 1px dashed var(--gold);
+            text-align: left; margin-bottom: 20px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Halaman 1 -->
+        <div class="page active" id="p1">
+            <h1>Psikologi Algoritma Romansa Gen Z</h1>
+            <p style="opacity: 0.7; margin-bottom: 30px;">Analisis kecocokan emosional masa kini.</p>
+            <button onclick="nextPage(2)">Lanjutkan</button>
+        </div>
+
+        <!-- Halaman 2 - 6 -->
+        <div class="page" id="p2">
+            <p class="question">"Saya suka rewatch Reels couple goals sambil bayangin diri sendiri"</p>
+            <div class="btn-group">
+                <button onclick="nextPage(3)">Tidak Pernah</button>
+                <button onclick="nextPage(3)">Kadang-kadang</button>
+                <button onclick="nextPage(3)">Sering</button>
+            </div>
+        </div>
+
+        <div class="page" id="p3">
+            <p class="question">"Saya suka membandingkan hubungan saya dengan couple goals di TikTok."</p>
+            <div class="btn-group">
+                <button onclick="nextPage(4)">Tidak Pernah</button>
+                <button onclick="nextPage(4)">Kadang-kadang</button>
+                <button onclick="nextPage(4)">Sering</button>
+            </div>
+        </div>
+
+        <div class="page" id="p4">
+            <p class="question">"Saya sering scroll profil crush sampe hafal bio dan foto lama mereka."</p>
+            <div class="btn-group">
+                <button onclick="nextPage(5)">Tidak Pernah</button>
+                <button onclick="nextPage(5)">Kadang-kadang</button>
+                <button onclick="nextPage(5)">Sering</button>
+            </div>
+        </div>
+
+        <div class="page" id="p5">
+            <p class="question">"Saya sulit bilang 'I love you' duluan karena takut kelihatan needy."</p>
+            <div class="btn-group">
+                <button onclick="nextPage(6)">Tidak Pernah</button>
+                <button onclick="nextPage(6)">Kadang-kadang</button>
+                <button onclick="nextPage(6)">Sering</button>
+            </div>
+        </div>
+
+        <div class="page" id="p6">
+            <p class="question">"Saya excited saat crush atau pasangan mengungkapkan perasaannya ke saya."</p>
+            <div class="btn-group">
+                <button onclick="nextPage(7)">Tidak Pernah</button>
+                <button onclick="nextPage(7)">Kadang-kadang</button>
+                <button onclick="nextPage(7)">Sering</button>
+            </div>
+        </div>
+
+        <!-- Halaman 7 -->
+        <div class="page" id="p7">
+            <h1>Hi, Gio...</h1>
+            <p class="question">Algoritma ini menunjukkan hasil 100% cocok. Maukah kamu menjadi pacarku?</p>
+            <div style="height: 100px; position: relative;">
+                <button onclick="nextPage(8)">Ya, saya mau</button>
+                <button id="noBtn" onmouseover="moveNo()">Tidak, tinggalkan saya sendiri</button>
+            </div>
+        </div>
+
+        <!-- Halaman 8 -->
+        <div class="page" id="p8">
+            <h1 style="font-size: 2rem;">✨ YES! ✨</h1>
+            <p class="question">Yeyyy akhirnya kita jadian hari ini!</p>
+            <p id="currentDate" style="color: var(--gold); font-weight: bold; margin-bottom: 30px;"></p>
+            <button onclick="nextPage(9)">Atur Kencan Pertama</button>
+        </div>
+
+        <!-- Halaman 9 -->
+        <div class="page" id="p9">
+            <h1>First Date Plan</h1>
+            <label>Pilih Tanggal:</label>
+            <input type="date" id="dateInput">
+            <label>Pilih Waktu:</label>
+            <input type="time" id="timeInput">
+            <label>Destinasi:</label>
+            <select id="placeInput">
+                <option value="Pantai">Pantai 🌊</option>
+                <option value="Gunung">Gunung ⛰️</option>
+                <option value="Bioskop">Bioskop 🍿</option>
+            </select>
+            <button onclick="generateCard()">Lanjutkan</button>
+        </div>
+
+        <!-- Halaman 10 -->
+        <div class="page" id="p10">
+            <h1>Jadwal Kencan Kita</h1>
+            <div class="card" id="finalCard"></div>
+            
+            <form id="emailForm" action="https://formspree.io/f/mpqbrojd" method="POST" style="display:none;">
+                <input type="hidden" name="Pesan" value="Gio Setuju Jadian!">
+                <textarea name="Detail_Jadwal" id="formText"></textarea>
+            </form>
+
+            <button onclick="finish()">Selesai</button>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + num).classList.add('active');
+            
+            if(num === 8) {
+                const now = new Date();
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('currentDate').innerText = now.toLocaleDateString('id-ID', options);
+            }
+        }
+
+        function moveNo() {
+            noCount++;
+            if (noCount >= 4) {
+                document.getElementById('noBtn').style.display = 'none';
+                return;
+            }
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 150);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function generateCard() {
+            const date = document.getElementById('dateInput').value;
+            const time = document.getElementById('timeInput').value;
+            const place = document.getElementById('placeInput').value;
+            
+            if(!date || !time) {
+                alert("Isi tanggal dan waktu dulu ya!");
+                return;
+            }
+
+            const detail = `Tempat: ${place}, Tanggal: ${date}, Jam: ${time}`;
+            document.getElementById('finalCard').innerHTML = `
+                <p><b>Tempat:</b> ${place}</p>
+                <p><b>Tanggal:</b> ${date}</p>
+                <p><b>Waktu:</b> ${time}</p>
+                <p style="margin-top:10px; font-size:0.8rem; font-style:italic; color:var(--gold);">Sampai jumpa di sana, Sayang!</p>
+            `;
+            document.getElementById('formText').value = detail;
+            nextPage(10);
+        }
+
+        function finish() {
+            const form = document.getElementById('emailForm');
+            form.submit(); 
+            alert("Jadwal kencan kita sudah terkirim ke email Rizqy! Sampai jumpa nanti, Gio. ❤️");
+        }
+    </script>
+</body>
+</html>
